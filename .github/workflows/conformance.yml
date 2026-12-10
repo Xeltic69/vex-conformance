@@ -1,0 +1,53 @@
+name: Conformance
+
+# Runs pinned versions of real VEX consumers against the fixture corpus and publishes
+# the pass/fail matrix as a job summary and an artifact. Failures here are findings
+# about the scanners, not about this repository, so the job does not fail on them.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["fixtures/**", "src/**", ".github/workflows/conformance.yml"]
+  schedule:
+    - cron: "17 4 * * 1"
+
+env:
+  TRIVY_VERSION: v0.77.0
+  GRYPE_VERSION: v0.122.1
+
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install vex-conformance
+        run: python -m pip install .
+      - name: Install Trivy and Grype (official install scripts, pinned versions)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b "$HOME/.local/bin" "$TRIVY_VERSION"
+          curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b "$HOME/.local/bin" "$GRYPE_VERSION"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Download vulnerability databases
+        run: |
+          trivy --version
+          trivy image --download-db-only --quiet
+          grype version
+          grype db update
+      - name: Run harness
+        env:
+          GRYPE_DB_AUTO_UPDATE: "false"
+        run: |
+          mkdir -p results
+          vex-conformance run --tool reference --fixtures fixtures --out results/reference.json
+          vex-conformance run --tool trivy --fixtures fixtures --tool-arg=--skip-db-update --out results/trivy.json
+          vex-conformance run --tool grype --fixtures fixtures --out results/grype.json
+          vex-conformance matrix results/reference.json results/trivy.json results/grype.json \
+            --md results/matrix.md --json results/matrix.json
+          cat results/matrix.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: conformance-results
+          path: results/
