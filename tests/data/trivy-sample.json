@@ -1,0 +1,8 @@
+{"SchemaVersion": 2, "ArtifactName": "sbom.cdx.json", "ArtifactType": "cyclonedx",
+ "Results": [{"Target": "Node.js", "Class": "lang-pkgs", "Type": "node-pkg",
+   "Vulnerabilities": [
+     {"VulnerabilityID": "CVE-2021-23337", "VendorIDs": ["GHSA-35jh-r3h4-6jhm"], "PkgName": "lodash", "InstalledVersion": "4.17.20",
+      "PkgIdentifier": {"PURL": "pkg:npm/lodash@4.17.20"}},
+     {"VulnerabilityID": "CVE-2023-45133", "PkgName": "@babel/traverse", "InstalledVersion": "7.22.0", "PkgIdentifier": {}}
+   ]},
+   {"Target": "empty", "Vulnerabilities": null}]}
