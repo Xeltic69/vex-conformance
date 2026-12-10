@@ -1,6 +1,7 @@
 {"cases": [
   {
     "id": "status-not-affected", "category": "status",
+    "render": {"sbom": {"spdx": true}},
     "title": "not_affected on the package itself suppresses the finding",
     "spec_refs": ["OpenVEX v0.2.0 §Status Labels", "CycloneDX 1.6 impactAnalysisState not_affected", "CSAF 2.0 §3.2.3.9 known_not_affected", "CSAF 2.0 §4.5"],
     "components": ["pkg:npm/lodash@4.17.20"],

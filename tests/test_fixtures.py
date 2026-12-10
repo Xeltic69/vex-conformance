@@ -49,6 +49,27 @@ def load(p):
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def test_spdx_variant_preserves_packages_and_relationships():
+    directory = FIXTURES / "status-not-affected"
+    cdx = load(directory / "sbom.cdx.json")
+    spdx = load(directory / "sbom.spdx.json")
+    assert spdx["spdxVersion"] == "SPDX-2.3"
+    assert spdx["dataLicense"] == "CC0-1.0"
+    packages = spdx["packages"]
+    purls = {p["SPDXID"]: p["externalRefs"][0]["referenceLocator"] for p in packages}
+    expected = [cdx["metadata"]["component"], *cdx["components"]]
+    assert list(purls.values()) == [p["purl"] for p in expected]
+    assert [p["versionInfo"] for p in packages] == [p["version"] for p in expected]
+    described = [r for r in spdx["relationships"] if r["relationshipType"] == "DESCRIBES"]
+    assert len(described) == 1
+    assert described[0]["spdxElementId"] == spdx["SPDXID"]
+    root = described[0]["relatedSpdxElement"]
+    assert purls[root] == cdx["metadata"]["component"]["purl"]
+    dependencies = [r for r in spdx["relationships"] if r["relationshipType"] == "DEPENDS_ON"]
+    assert all(r["spdxElementId"] == root for r in dependencies)
+    assert {purls[r["relatedSpdxElement"]] for r in dependencies} == {p["purl"] for p in cdx["components"]}
+
+
 def test_corpus_is_up_to_date():
     assert fixtures.diff_corpus(FIXTURES) == []
 

@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .model import Case, CaseError, load_cases, vuln_ids
-from .render import FILENAMES, RENDERERS, render_sbom
+from .render import FILENAMES, RENDERERS, render_sbom, render_spdx_sbom
 
 SBOM_FILE = "sbom.cdx.json"
 EXPECTED_FILE = "expected.json"
@@ -21,6 +21,8 @@ def dumps(doc: Any) -> str:
 def build_files(case: Case) -> dict[str, str]:
     """Render every file of one case directory: name -> text."""
     files = {SBOM_FILE: dumps(render_sbom(case))}
+    if case.hint("sbom", "spdx", False):
+        files["sbom.spdx.json"] = dumps(render_spdx_sbom(case))
     expectations: dict[str, list[dict[str, Any]]] = {}
     documents: dict[str, str] = {}
     for fmt in case.formats:

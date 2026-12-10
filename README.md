@@ -57,6 +57,18 @@ fixtures/<case-id>/
 
 The fixtures are plain JSON so ports in other languages can reuse them. They are generated from the
 format-neutral case files in `src/vex_conformance/data/cases/`; CI checks that the two agree.
+The `status-not-affected` case also includes `sbom.spdx.json`, an SPDX 2.3 variant
+with the same product, package versions, purls and dependency graph. It is generated
+alongside the CycloneDX SBOM and can be paired with that case's OpenVEX or CSAF
+document when checking a scanner's SPDX input. For example:
+
+```sh
+grype sbom:fixtures/status-not-affected/sbom.spdx.json --vex fixtures/status-not-affected/vex.openvex.json -o json
+```
+
+The default harness/reference run continues to use `sbom.cdx.json`; the SPDX file
+is an additional scanner input and is not used for CycloneDX BOM-Link checks.
+
 All findings use real advisories that scanners detect without VEX (lodash 4.17.19/4.17.20,
 minimist 1.2.5, ansi-regex 5.0.0, @babel/traverse 7.22.0; aliases checked against
 [OSV](https://osv.dev)), so a scanner that misses a finding in the baseline run is reported as
