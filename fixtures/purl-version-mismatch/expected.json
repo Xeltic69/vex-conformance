@@ -1,0 +1,45 @@
+{
+  "id": "purl-version-mismatch",
+  "title": "a statement for another version does not apply",
+  "category": "purl-matching",
+  "spec_refs": [
+    "purl-spec (version component)",
+    "OpenVEX v0.2.0 §Product Data Structure",
+    "CSAF 2.0 §3.1.3.3.4 PURL"
+  ],
+  "related_issues": [],
+  "notes": "",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "openvex": "vex.openvex.json",
+    "csaf": "vex.csaf.json"
+  },
+  "expectations": {
+    "openvex": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "keep",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ],
+    "csaf": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "keep",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ]
+  }
+}

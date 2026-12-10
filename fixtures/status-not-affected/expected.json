@@ -1,0 +1,93 @@
+{
+  "id": "status-not-affected",
+  "title": "not_affected on the package itself suppresses the finding",
+  "category": "status",
+  "spec_refs": [
+    "OpenVEX v0.2.0 §Status Labels",
+    "CycloneDX 1.6 impactAnalysisState not_affected",
+    "CSAF 2.0 §3.2.3.9 known_not_affected",
+    "CSAF 2.0 §4.5"
+  ],
+  "related_issues": [],
+  "notes": "",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "openvex": "vex.openvex.json",
+    "cyclonedx": "vex.cdx.json",
+    "csaf": "vex.csaf.json"
+  },
+  "expectations": {
+    "openvex": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "not_affected: no remediation is required",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      },
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2020-28500",
+        "verdict": "keep",
+        "strength": "must",
+        "why": "the VEX says nothing about this vulnerability",
+        "ids": [
+          "CVE-2020-28500",
+          "GHSA-29mw-wpgm-hmr9"
+        ]
+      }
+    ],
+    "cyclonedx": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "not_affected: no remediation is required",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      },
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2020-28500",
+        "verdict": "keep",
+        "strength": "must",
+        "why": "the VEX says nothing about this vulnerability",
+        "ids": [
+          "CVE-2020-28500",
+          "GHSA-29mw-wpgm-hmr9"
+        ]
+      }
+    ],
+    "csaf": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "not_affected: no remediation is required",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      },
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2020-28500",
+        "verdict": "keep",
+        "strength": "must",
+        "why": "the VEX says nothing about this vulnerability",
+        "ids": [
+          "CVE-2020-28500",
+          "GHSA-29mw-wpgm-hmr9"
+        ]
+      }
+    ]
+  }
+}

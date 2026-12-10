@@ -1,0 +1,36 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:be85caa5-34da-5c01-8845-9d6a2ef3a3db",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-01-15T10:00:00Z"
+  },
+  "vulnerabilities": [
+    {
+      "bom-ref": "vuln-1",
+      "id": "CVE-2021-23337",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-23337"
+      },
+      "references": [
+        {
+          "id": "GHSA-35jh-r3h4-6jhm",
+          "source": {
+            "name": "GitHub Advisories",
+            "url": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm"
+          }
+        }
+      ],
+      "analysis": {
+        "state": "resolved_with_pedigree"
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:3ea6731d-97db-5dc3-99fb-a5a937a56728/1#pkg:npm/lodash@4.17.20"
+        }
+      ]
+    }
+  ]
+}

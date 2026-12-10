@@ -1,0 +1,59 @@
+{
+  "id": "status-not-affected-impact-statement-only",
+  "title": "not_affected with only a free-text impact statement still suppresses",
+  "category": "status",
+  "spec_refs": [
+    "OpenVEX v0.2.0 §Statement Fields (justification or impact_statement)",
+    "CSAF 2.0 §4.5 (impact statement as flag or threats category impact)",
+    "CycloneDX 1.6 vulnerabilities[].analysis.detail"
+  ],
+  "related_issues": [],
+  "notes": "",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "openvex": "vex.openvex.json",
+    "cyclonedx": "vex.cdx.json",
+    "csaf": "vex.csaf.json"
+  },
+  "expectations": {
+    "openvex": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "a justification label is not required when an impact statement is present",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ],
+    "cyclonedx": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "a justification label is not required when an impact statement is present",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ],
+    "csaf": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "a justification label is not required when an impact statement is present",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ]
+  }
+}

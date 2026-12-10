@@ -1,0 +1,94 @@
+{
+  "document": {
+    "category": "csaf_vex",
+    "csaf_version": "2.0",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "vex-conformance fixture: same as the previous case with the statement order swapped",
+        "title": "Fixture summary"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "name": "Example Vendor (vex-conformance fixture)",
+      "namespace": "https://example.com"
+    },
+    "title": "same as the previous case with the statement order swapped",
+    "tracking": {
+      "current_release_date": "2026-01-15T10:00:00Z",
+      "id": "VEXC-same-id-different-packages-not-affected-last",
+      "initial_release_date": "2026-01-15T10:00:00Z",
+      "revision_history": [
+        {
+          "date": "2026-01-15T10:00:00Z",
+          "number": "1",
+          "summary": "Initial version."
+        }
+      ],
+      "status": "final",
+      "version": "1"
+    }
+  },
+  "product_tree": {
+    "full_product_names": [
+      {
+        "name": "lodash 4.17.19",
+        "product_id": "CSAFPID-0001",
+        "product_identification_helper": {
+          "purl": "pkg:npm/lodash@4.17.19"
+        }
+      },
+      {
+        "name": "lodash 4.17.20",
+        "product_id": "CSAFPID-0002",
+        "product_identification_helper": {
+          "purl": "pkg:npm/lodash@4.17.20"
+        }
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2021-23337",
+      "ids": [
+        {
+          "system_name": "GitHub Advisory Database",
+          "text": "GHSA-35jh-r3h4-6jhm"
+        }
+      ],
+      "notes": [
+        {
+          "category": "description",
+          "text": "lodash command injection via template",
+          "title": "Summary"
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-0001"
+        ],
+        "known_not_affected": [
+          "CSAFPID-0002"
+        ]
+      },
+      "flags": [
+        {
+          "label": "vulnerable_code_not_present",
+          "product_ids": [
+            "CSAFPID-0002"
+          ]
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade the component to 4.17.21 or later.",
+          "product_ids": [
+            "CSAFPID-0001"
+          ]
+        }
+      ]
+    }
+  ]
+}

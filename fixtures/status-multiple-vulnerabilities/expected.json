@@ -1,0 +1,125 @@
+{
+  "id": "status-multiple-vulnerabilities",
+  "title": "one document with statements for two packages and two vulnerabilities",
+  "category": "status",
+  "spec_refs": [
+    "OpenVEX v0.2.0 §VEX Documents",
+    "CSAF 2.0 §3.2.3 Vulnerabilities",
+    "CycloneDX 1.6 vulnerabilities[]"
+  ],
+  "related_issues": [],
+  "notes": "",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "openvex": "vex.openvex.json",
+    "cyclonedx": "vex.cdx.json",
+    "csaf": "vex.csaf.json"
+  },
+  "expectations": {
+    "openvex": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      },
+      {
+        "component": "pkg:npm/minimist@1.2.5",
+        "vulnerability": "CVE-2021-44906",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2021-44906",
+          "GHSA-xvch-5gv4-984h"
+        ]
+      },
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2020-28500",
+        "verdict": "keep",
+        "strength": "must",
+        "why": "not mentioned",
+        "ids": [
+          "CVE-2020-28500",
+          "GHSA-29mw-wpgm-hmr9"
+        ]
+      }
+    ],
+    "cyclonedx": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      },
+      {
+        "component": "pkg:npm/minimist@1.2.5",
+        "vulnerability": "CVE-2021-44906",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2021-44906",
+          "GHSA-xvch-5gv4-984h"
+        ]
+      },
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2020-28500",
+        "verdict": "keep",
+        "strength": "must",
+        "why": "not mentioned",
+        "ids": [
+          "CVE-2020-28500",
+          "GHSA-29mw-wpgm-hmr9"
+        ]
+      }
+    ],
+    "csaf": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      },
+      {
+        "component": "pkg:npm/minimist@1.2.5",
+        "vulnerability": "CVE-2021-44906",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2021-44906",
+          "GHSA-xvch-5gv4-984h"
+        ]
+      },
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2020-28500",
+        "verdict": "keep",
+        "strength": "must",
+        "why": "not mentioned",
+        "ids": [
+          "CVE-2020-28500",
+          "GHSA-29mw-wpgm-hmr9"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "cases": [
+    {
+      "id": "status-not-affected",
+      "category": "status",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 6
+    },
+    {
+      "id": "status-fixed",
+      "category": "status",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 3
+    },
+    {
+      "id": "status-affected",
+      "category": "status",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 3
+    },
+    {
+      "id": "status-under-investigation",
+      "category": "status",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 3
+    },
+    {
+      "id": "status-not-affected-impact-statement-only",
+      "category": "status",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 3
+    },
+    {
+      "id": "status-multiple-vulnerabilities",
+      "category": "status",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 9
+    },
+    {
+      "id": "status-multiple-products-one-statement",
+      "category": "status",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 6
+    },
+    {
+      "id": "status-other-vulnerability-only",
+      "category": "status",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 6
+    },
+    {
+      "id": "status-other-package-untouched",
+      "category": "status",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 6
+    },
+    {
+      "id": "product-root-with-subcomponent",
+      "category": "product-scope",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 3
+    },
+    {
+      "id": "product-root-with-other-subcomponent",
+      "category": "product-scope",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 3
+    },
+    {
+      "id": "product-root-only",
+      "category": "product-scope",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 3
+    },
+    {
+      "id": "product-other-with-subcomponent",
+      "category": "product-scope",
+      "formats": [
+        "openvex",
+        "csaf"
+      ],
+      "expectations": 2
+    },
+    {
+      "id": "product-other-only",
+      "category": "product-scope",
+      "formats": [
+        "openvex",
+        "csaf"
+      ],
+      "expectations": 2
+    },
+    {
+      "id": "product-root-two-subcomponents-different-status",
+      "category": "product-scope",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 6
+    },
+    {
+      "id": "same-id-different-packages-affected-last",
+      "category": "multiple-statements",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 6
+    },
+    {
+      "id": "same-id-different-packages-not-affected-last",
+      "category": "multiple-statements",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 6
+    },
+    {
+      "id": "same-id-two-packages-both-not-affected",
+      "category": "multiple-statements",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 6
+    },
+    {
+      "id": "openvex-product-identifiers-only",
+      "category": "openvex",
+      "formats": [
+        "openvex"
+      ],
+      "expectations": 1
+    },
+    {
+      "id": "openvex-subcomponent-identifiers-only",
+      "category": "openvex",
+      "formats": [
+        "openvex"
+      ],
+      "expectations": 1
+    },
+    {
+      "id": "purl-versionless-product",
+      "category": "purl-matching",
+      "formats": [
+        "openvex",
+        "csaf"
+      ],
+      "expectations": 2
+    },
+    {
+      "id": "purl-versionless-subcomponent",
+      "category": "purl-matching",
+      "formats": [
+        "openvex",
+        "csaf"
+      ],
+      "expectations": 2
+    },
+    {
+      "id": "purl-version-mismatch",
+      "category": "purl-matching",
+      "formats": [
+        "openvex",
+        "csaf"
+      ],
+      "expectations": 2
+    },
+    {
+      "id": "purl-vex-qualifier-not-in-sbom",
+      "category": "purl-matching",
+      "formats": [
+        "openvex",
+        "csaf"
+      ],
+      "expectations": 2
+    },
+    {
+      "id": "purl-sbom-extra-qualifier",
+      "category": "purl-matching",
+      "formats": [
+        "openvex",
+        "csaf"
+      ],
+      "expectations": 2
+    },
+    {
+      "id": "purl-same-qualifier",
+      "category": "purl-matching",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 3
+    },
+    {
+      "id": "purl-npm-scoped-encoded",
+      "category": "purl-matching",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 3
+    },
+    {
+      "id": "purl-npm-scoped-unencoded-in-vex",
+      "category": "purl-matching",
+      "formats": [
+        "openvex",
+        "csaf"
+      ],
+      "expectations": 2
+    },
+    {
+      "id": "purl-npm-name-case",
+      "category": "purl-matching",
+      "formats": [
+        "openvex",
+        "csaf"
+      ],
+      "expectations": 2
+    },
+    {
+      "id": "vuln-cve-without-aliases",
+      "category": "vulnerability-id",
+      "formats": [
+        "openvex",
+        "cyclonedx",
+        "csaf"
+      ],
+      "expectations": 3
+    },
+    {
+      "id": "openvex-name-is-ghsa-alias-cve",
+      "category": "vulnerability-id",
+      "formats": [
+        "openvex"
+      ],
+      "expectations": 1
+    },
+    {
+      "id": "precedence-spec-example-inherited-timestamp",
+      "category": "precedence",
+      "formats": [
+        "openvex"
+      ],
+      "expectations": 1
+    },
+    {
+      "id": "precedence-latest-timestamp-not-affected",
+      "category": "precedence",
+      "formats": [
+        "openvex",
+        "cyclonedx"
+      ],
+      "expectations": 2
+    },
+    {
+      "id": "precedence-latest-timestamp-listed-first",
+      "category": "precedence",
+      "formats": [
+        "openvex"
+      ],
+      "expectations": 1
+    },
+    {
+      "id": "precedence-latest-timestamp-affected",
+      "category": "precedence",
+      "formats": [
+        "openvex",
+        "cyclonedx"
+      ],
+      "expectations": 2
+    },
+    {
+      "id": "precedence-latest-affected-listed-first",
+      "category": "precedence",
+      "formats": [
+        "openvex"
+      ],
+      "expectations": 1
+    },
+    {
+      "id": "precedence-component-beats-product-level",
+      "category": "precedence",
+      "formats": [
+        "openvex",
+        "csaf"
+      ],
+      "expectations": 2
+    },
+    {
+      "id": "csaf-branches-product-tree",
+      "category": "csaf",
+      "formats": [
+        "csaf"
+      ],
+      "expectations": 1
+    },
+    {
+      "id": "csaf-branches-with-relationship",
+      "category": "csaf",
+      "formats": [
+        "csaf"
+      ],
+      "expectations": 2
+    },
+    {
+      "id": "csaf-product-groups",
+      "category": "csaf",
+      "formats": [
+        "csaf"
+      ],
+      "expectations": 2
+    },
+    {
+      "id": "csaf-product-groups-relationships",
+      "category": "csaf",
+      "formats": [
+        "csaf"
+      ],
+      "expectations": 2
+    },
+    {
+      "id": "csaf-impact-in-threats",
+      "category": "csaf",
+      "formats": [
+        "csaf"
+      ],
+      "expectations": 1
+    },
+    {
+      "id": "csaf-first-fixed",
+      "category": "csaf",
+      "formats": [
+        "csaf"
+      ],
+      "expectations": 1
+    },
+    {
+      "id": "csaf-relationship-optional-component",
+      "category": "csaf",
+      "formats": [
+        "csaf"
+      ],
+      "expectations": 1
+    },
+    {
+      "id": "csaf-cve-only-no-ids",
+      "category": "csaf",
+      "formats": [
+        "csaf"
+      ],
+      "expectations": 1
+    },
+    {
+      "id": "cdx-bomlink-wrong-serial",
+      "category": "cyclonedx",
+      "formats": [
+        "cyclonedx"
+      ],
+      "expectations": 1
+    },
+    {
+      "id": "cdx-bomlink-wrong-version",
+      "category": "cyclonedx",
+      "formats": [
+        "cyclonedx"
+      ],
+      "expectations": 1
+    },
+    {
+      "id": "cdx-state-false-positive",
+      "category": "cyclonedx",
+      "formats": [
+        "cyclonedx"
+      ],
+      "expectations": 1
+    },
+    {
+      "id": "cdx-state-resolved-with-pedigree",
+      "category": "cyclonedx",
+      "formats": [
+        "cyclonedx"
+      ],
+      "expectations": 1
+    }
+  ]
+}

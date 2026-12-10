@@ -1,0 +1,37 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:76cc690e-1986-50bc-81ac-162bd3a6ca7c",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-01-15T10:00:00Z"
+  },
+  "vulnerabilities": [
+    {
+      "bom-ref": "vuln-1",
+      "id": "CVE-2021-23337",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-23337"
+      },
+      "references": [
+        {
+          "id": "GHSA-35jh-r3h4-6jhm",
+          "source": {
+            "name": "GitHub Advisories",
+            "url": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm"
+          }
+        }
+      ],
+      "analysis": {
+        "state": "not_affected",
+        "detail": "The application never passes user input to _.template."
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:8433ae26-eb16-58a8-9837-2efee0ac08e3/1#pkg:npm/lodash@4.17.20"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://example.com/vex-conformance/precedence-latest-timestamp-affected",
+  "author": "vex-conformance fixture generator",
+  "timestamp": "2026-01-15T10:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2021-23337",
+        "aliases": [
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      },
+      "timestamp": "2026-01-02T08:00:00Z",
+      "products": [
+        {
+          "@id": "pkg:npm/lodash@4.17.20"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-23337",
+        "aliases": [
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      },
+      "timestamp": "2026-02-02T08:00:00Z",
+      "products": [
+        {
+          "@id": "pkg:npm/lodash@4.17.20"
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Upgrade to a version that contains the fix."
+    }
+  ]
+}

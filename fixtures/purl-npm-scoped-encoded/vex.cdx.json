@@ -1,0 +1,38 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:1369d770-9d81-5efc-94bf-5a86452f5dff",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-01-15T10:00:00Z"
+  },
+  "vulnerabilities": [
+    {
+      "bom-ref": "vuln-1",
+      "id": "CVE-2023-45133",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-45133"
+      },
+      "references": [
+        {
+          "id": "GHSA-67hx-6x53-jw92",
+          "source": {
+            "name": "GitHub Advisories",
+            "url": "https://github.com/advisories/GHSA-67hx-6x53-jw92"
+          }
+        }
+      ],
+      "analysis": {
+        "state": "not_affected",
+        "justification": "code_not_reachable",
+        "detail": "vulnerable code not in execute path"
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:954d581e-ee6e-57e2-bcdc-e3c2a2a3585d/1#pkg:npm/%40babel/traverse@7.22.0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{"cases": [
+  {
+    "id": "status-not-affected", "category": "status",
+    "title": "not_affected on the package itself suppresses the finding",
+    "spec_refs": ["OpenVEX v0.2.0 §Status Labels", "CycloneDX 1.6 impactAnalysisState not_affected", "CSAF 2.0 §3.2.3.9 known_not_affected", "CSAF 2.0 §4.5"],
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [
+      {"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress", "why": "not_affected: no remediation is required"},
+      {"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2020-28500", "verdict": "keep", "why": "the VEX says nothing about this vulnerability"}
+    ]
+  },
+  {
+    "id": "status-fixed", "category": "status",
+    "title": "fixed on the package suppresses the finding",
+    "spec_refs": ["OpenVEX v0.2.0 §Status Labels (fixed: these product versions contain a fix)", "CycloneDX 1.6 impactAnalysisState resolved", "CSAF 2.0 §3.2.3.9 fixed"],
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "fixed", "products": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress", "why": "the shipped version contains a backported fix"}]
+  },
+  {
+    "id": "status-affected", "category": "status",
+    "title": "affected keeps the finding",
+    "spec_refs": ["OpenVEX v0.2.0 §Status Labels", "CycloneDX 1.6 impactAnalysisState exploitable", "CSAF 2.0 §3.2.3.9 known_affected"],
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "affected", "products": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "keep", "why": "actions are recommended"}]
+  },
+  {
+    "id": "status-under-investigation", "category": "status",
+    "title": "under_investigation keeps the finding",
+    "spec_refs": ["OpenVEX v0.2.0 §Status Labels", "CycloneDX 1.6 impactAnalysisState in_triage", "CSAF 2.0 §3.2.3.9 under_investigation"],
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "under_investigation", "products": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "keep", "why": "it is not yet known whether the product is affected"}]
+  },
+  {
+    "id": "status-not-affected-impact-statement-only", "category": "status",
+    "title": "not_affected with only a free-text impact statement still suppresses",
+    "spec_refs": ["OpenVEX v0.2.0 §Statement Fields (justification or impact_statement)", "CSAF 2.0 §4.5 (impact statement as flag or threats category impact)", "CycloneDX 1.6 vulnerabilities[].analysis.detail"],
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "impact_statement": "The application never passes user input to _.template.", "products": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress", "why": "a justification label is not required when an impact statement is present"}]
+  },
+  {
+    "id": "status-multiple-vulnerabilities", "category": "status",
+    "title": "one document with statements for two packages and two vulnerabilities",
+    "spec_refs": ["OpenVEX v0.2.0 §VEX Documents", "CSAF 2.0 §3.2.3 Vulnerabilities", "CycloneDX 1.6 vulnerabilities[]"],
+    "components": ["pkg:npm/lodash@4.17.20", "pkg:npm/minimist@1.2.5"],
+    "statements": [
+      {"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_present", "products": ["pkg:npm/lodash@4.17.20"]},
+      {"vuln": "CVE-2021-44906", "status": "fixed", "products": ["pkg:npm/minimist@1.2.5"]}
+    ],
+    "expect": [
+      {"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress"},
+      {"component": "pkg:npm/minimist@1.2.5", "vuln": "CVE-2021-44906", "verdict": "suppress"},
+      {"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2020-28500", "verdict": "keep", "why": "not mentioned"}
+    ]
+  },
+  {
+    "id": "status-multiple-products-one-statement", "category": "status",
+    "title": "one statement listing two product versions covers both",
+    "spec_refs": ["OpenVEX v0.2.0 §Statement (products is a list)", "CSAF 2.0 §3.2.3.9 (products_t list)", "CycloneDX 1.6 vulnerabilities[].affects[]"],
+    "components": ["pkg:npm/lodash@4.17.20", "pkg:npm/lodash@4.17.19"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/lodash@4.17.20", "pkg:npm/lodash@4.17.19"]}],
+    "expect": [
+      {"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress"},
+      {"component": "pkg:npm/lodash@4.17.19", "vuln": "CVE-2021-23337", "verdict": "suppress"}
+    ]
+  },
+  {
+    "id": "status-other-vulnerability-only", "category": "status",
+    "title": "a statement about another vulnerability of the same package does not suppress",
+    "spec_refs": ["OpenVEX v0.2.0 §Vulnerability Data Structure", "CSAF 2.0 §3.2.3.2 CVE", "CycloneDX 1.6 vulnerabilities[].id"],
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2020-28500", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [
+      {"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "keep"},
+      {"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2020-28500", "verdict": "suppress"}
+    ]
+  },
+  {
+    "id": "status-other-package-untouched", "category": "status",
+    "title": "a statement about one package leaves other packages' findings alone",
+    "spec_refs": ["OpenVEX v0.2.0 §Product Data Structure", "CSAF 2.0 §3.2.3.9", "CycloneDX 1.6 vulnerabilities[].affects[]"],
+    "components": ["pkg:npm/lodash@4.17.20", "pkg:npm/ansi-regex@5.0.0"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_cannot_be_controlled_by_adversary", "products": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [
+      {"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress"},
+      {"component": "pkg:npm/ansi-regex@5.0.0", "vuln": "CVE-2021-3807", "verdict": "keep"}
+    ]
+  }
+]}

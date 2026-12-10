@@ -1,0 +1,24 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://example.com/vex-conformance/product-other-only",
+  "author": "vex-conformance fixture generator",
+  "timestamp": "2026-01-15T10:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2021-23337",
+        "aliases": [
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:npm/other-app@2.0.0"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path"
+    }
+  ]
+}

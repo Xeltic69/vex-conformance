@@ -1,0 +1,23 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://example.com/vex-conformance/status-fixed",
+  "author": "vex-conformance fixture generator",
+  "timestamp": "2026-01-15T10:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2021-23337",
+        "aliases": [
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:npm/lodash@4.17.20"
+        }
+      ],
+      "status": "fixed"
+    }
+  ]
+}

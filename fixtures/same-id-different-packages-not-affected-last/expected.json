@@ -1,0 +1,94 @@
+{
+  "id": "same-id-different-packages-not-affected-last",
+  "title": "same as the previous case with the statement order swapped",
+  "category": "multiple-statements",
+  "spec_refs": [
+    "OpenVEX v0.2.0 §Statement",
+    "CycloneDX 1.6 vulnerabilities[]",
+    "CSAF 2.0 §3.2.3.9"
+  ],
+  "related_issues": [
+    "https://github.com/aquasecurity/trivy/issues/11396"
+  ],
+  "notes": "",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "openvex": "vex.openvex.json",
+    "cyclonedx": "vex.cdx.json",
+    "csaf": "vex.csaf.json"
+  },
+  "expectations": {
+    "openvex": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      },
+      {
+        "component": "pkg:npm/lodash@4.17.19",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "keep",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ],
+    "cyclonedx": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      },
+      {
+        "component": "pkg:npm/lodash@4.17.19",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "keep",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ],
+    "csaf": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      },
+      {
+        "component": "pkg:npm/lodash@4.17.19",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "keep",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ]
+  }
+}

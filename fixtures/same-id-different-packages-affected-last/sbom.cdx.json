@@ -1,0 +1,49 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:f38585d4-fdea-5320-b6dc-62495f9cb6c9",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-01-15T10:00:00Z",
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:npm/acme-web@1.0.0",
+      "name": "acme-web",
+      "version": "1.0.0",
+      "purl": "pkg:npm/acme-web@1.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lodash@4.17.20",
+      "name": "lodash",
+      "version": "4.17.20",
+      "purl": "pkg:npm/lodash@4.17.20"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lodash@4.17.19",
+      "name": "lodash",
+      "version": "4.17.19",
+      "purl": "pkg:npm/lodash@4.17.19"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:npm/acme-web@1.0.0",
+      "dependsOn": [
+        "pkg:npm/lodash@4.17.20",
+        "pkg:npm/lodash@4.17.19"
+      ]
+    },
+    {
+      "ref": "pkg:npm/lodash@4.17.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lodash@4.17.19",
+      "dependsOn": []
+    }
+  ]
+}

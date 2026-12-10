@@ -1,0 +1,83 @@
+{"cases": [
+  {
+    "id": "purl-versionless-product", "category": "purl-matching",
+    "title": "a versionless purl in the VEX covers every version",
+    "spec_refs": ["openvex/spec#27 purl matching consensus", "Trivy docs §PURL matching (matching without version)"],
+    "formats": ["openvex", "csaf"],
+    "notes": "CycloneDX BOM-Links point at one SBOM element, so a versionless match is not expressible there.",
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/lodash"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress", "strength": "should"}]
+  },
+  {
+    "id": "purl-versionless-subcomponent", "category": "purl-matching",
+    "title": "a versionless subcomponent purl under the root product",
+    "spec_refs": ["openvex/spec#27 purl matching consensus", "OpenVEX v0.2.0 §Definitions/Subcomponent", "CSAF 2.0 §3.2.2.4 Relationships"],
+    "formats": ["openvex", "csaf"],
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["@root"], "subcomponents": ["pkg:npm/lodash"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress", "strength": "should"}]
+  },
+  {
+    "id": "purl-version-mismatch", "category": "purl-matching",
+    "title": "a statement for another version does not apply",
+    "spec_refs": ["purl-spec (version component)", "OpenVEX v0.2.0 §Product Data Structure", "CSAF 2.0 §3.1.3.3.4 PURL"],
+    "formats": ["openvex", "csaf"],
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/lodash@4.17.19"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "keep"}]
+  },
+  {
+    "id": "purl-vex-qualifier-not-in-sbom", "category": "purl-matching",
+    "title": "a qualifier in the VEX purl that the SBOM purl lacks prevents the match",
+    "spec_refs": ["openvex/spec#27 purl matching consensus", "Trivy docs §PURL matching (matching with specific qualifiers)"],
+    "formats": ["openvex", "csaf"],
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/lodash@4.17.20?repository_url=https://registry.example.com"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "keep", "strength": "should", "why": "the statement is about a build from another registry"}]
+  },
+  {
+    "id": "purl-sbom-extra-qualifier", "category": "purl-matching",
+    "title": "a VEX purl without qualifiers matches an SBOM purl with qualifiers",
+    "spec_refs": ["openvex/spec#27 purl matching consensus", "Trivy docs §PURL matching (matching without qualifiers)"],
+    "formats": ["openvex", "csaf"],
+    "components": ["pkg:npm/lodash@4.17.20?repository_url=https://registry.npmjs.org"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20?repository_url=https://registry.npmjs.org", "vuln": "CVE-2021-23337", "verdict": "suppress", "strength": "should"}]
+  },
+  {
+    "id": "purl-same-qualifier", "category": "purl-matching",
+    "title": "identical purls with a qualifier match",
+    "spec_refs": ["purl-spec (qualifiers)", "OpenVEX v0.2.0 §Product Data Structure", "CycloneDX 1.6 affects[].ref (BOM-Link)", "CSAF 2.0 §3.1.3.3.4 PURL"],
+    "components": ["pkg:npm/lodash@4.17.20?repository_url=https://registry.npmjs.org"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/lodash@4.17.20?repository_url=https://registry.npmjs.org"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20?repository_url=https://registry.npmjs.org", "vuln": "CVE-2021-23337", "verdict": "suppress"}]
+  },
+  {
+    "id": "purl-npm-scoped-encoded", "category": "purl-matching",
+    "title": "scoped npm package with the canonical %40 namespace encoding",
+    "spec_refs": ["purl-spec PURL-TYPES npm (scope is the namespace, '@' percent-encoded)", "OpenVEX v0.2.0 §Product Data Structure", "CSAF 2.0 §3.1.3.3.4 PURL"],
+    "components": ["pkg:npm/%40babel/traverse@7.22.0"],
+    "statements": [{"vuln": "CVE-2023-45133", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/%40babel/traverse@7.22.0"]}],
+    "expect": [{"component": "pkg:npm/%40babel/traverse@7.22.0", "vuln": "CVE-2023-45133", "verdict": "suppress"}]
+  },
+  {
+    "id": "purl-npm-scoped-unencoded-in-vex", "category": "purl-matching",
+    "title": "VEX writes the npm scope with a literal '@'; the SBOM uses %40",
+    "spec_refs": ["purl-spec (percent-encoding of namespace segments)", "purl-spec PURL-TYPES npm"],
+    "formats": ["openvex", "csaf"],
+    "notes": "Both strings decode to the same namespace '@babel'. Lenient decoding is expected but not mandated, hence 'should'.",
+    "components": ["pkg:npm/%40babel/traverse@7.22.0"],
+    "statements": [{"vuln": "CVE-2023-45133", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/@babel/traverse@7.22.0"]}],
+    "expect": [{"component": "pkg:npm/%40babel/traverse@7.22.0", "vuln": "CVE-2023-45133", "verdict": "suppress", "strength": "should"}]
+  },
+  {
+    "id": "purl-npm-name-case", "category": "purl-matching",
+    "title": "npm package name in upper case in the VEX",
+    "spec_refs": ["purl-spec PURL-TYPES npm (name is lowercased)"],
+    "formats": ["openvex", "csaf"],
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/LoDash@4.17.20"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress", "strength": "should"}]
+  }
+]}

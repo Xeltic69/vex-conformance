@@ -1,0 +1,126 @@
+{"cases": [
+  {
+    "id": "product-root-with-subcomponent", "category": "product-scope",
+    "title": "product = SBOM root, subcomponent = the vulnerable package",
+    "spec_refs": ["OpenVEX v0.2.0 §Definitions/Subcomponent", "CSAF 2.0 §3.2.2.4 Relationships (default_component_of)", "CycloneDX 1.6 vulnerabilities[].affects[].ref (BOM-Link)"],
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["@root"], "subcomponents": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress"}]
+  },
+  {
+    "id": "product-root-with-other-subcomponent", "category": "product-scope",
+    "title": "product = SBOM root, but the subcomponent named is a different package",
+    "spec_refs": ["OpenVEX v0.2.0 §Definitions/Subcomponent", "CSAF 2.0 §3.2.2.4 Relationships", "CycloneDX 1.6 vulnerabilities[].affects[]"],
+    "components": ["pkg:npm/lodash@4.17.20", "pkg:npm/minimist@1.2.5"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "component_not_present", "products": ["@root"], "subcomponents": ["pkg:npm/minimist@1.2.5"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "keep", "why": "the statement is scoped to minimist inside the product"}]
+  },
+  {
+    "id": "product-root-only", "category": "product-scope",
+    "title": "product-level statement on the SBOM root without subcomponents",
+    "spec_refs": ["OpenVEX v0.2.0 §Product (anything an SBOM describes)", "CSAF 2.0 §3.2.3.9", "CycloneDX 1.6 affects[].ref to metadata.component"],
+    "notes": "The product as a whole is declared not affected, so findings for that vulnerability in any of its components are covered. Neither spec says so in one sentence; the expectation is 'should'.",
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "inline_mitigations_already_exist", "products": ["@root"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress", "strength": "should"}]
+  },
+  {
+    "id": "product-other-with-subcomponent", "category": "product-scope",
+    "title": "statement about the package inside a different product does not apply",
+    "spec_refs": ["OpenVEX v0.2.0 §Definitions/Subcomponent", "CSAF 2.0 §3.2.2.4 Relationships"],
+    "formats": ["openvex", "csaf"],
+    "notes": "CycloneDX affects[] has no product/component nesting, so this case is not expressible there.",
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/other-app@2.0.0"], "subcomponents": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "keep", "why": "the scanned product is acme-web, not other-app"}]
+  },
+  {
+    "id": "product-other-only", "category": "product-scope",
+    "title": "statement about a different product does not apply",
+    "spec_refs": ["OpenVEX v0.2.0 §Product Data Structure", "CSAF 2.0 §3.2.3.9"],
+    "formats": ["openvex", "csaf"],
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/other-app@2.0.0"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "keep"}]
+  },
+  {
+    "id": "product-root-two-subcomponents-different-status", "category": "product-scope",
+    "title": "two versions of a package in one product with different statuses",
+    "spec_refs": ["OpenVEX v0.2.0 §Definitions/Subcomponent", "CSAF 2.0 §3.2.2.4 Relationships", "CycloneDX 1.6 vulnerabilities[] (several objects may share an id)"],
+    "related_issues": ["https://github.com/aquasecurity/trivy/issues/11396"],
+    "components": ["pkg:npm/lodash@4.17.20", "pkg:npm/lodash@4.17.19"],
+    "statements": [
+      {"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["@root"], "subcomponents": ["pkg:npm/lodash@4.17.20"]},
+      {"vuln": "CVE-2021-23337", "status": "affected", "products": ["@root"], "subcomponents": ["pkg:npm/lodash@4.17.19"]}
+    ],
+    "expect": [
+      {"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress"},
+      {"component": "pkg:npm/lodash@4.17.19", "vuln": "CVE-2021-23337", "verdict": "keep"}
+    ]
+  },
+  {
+    "id": "same-id-different-packages-affected-last", "category": "multiple-statements",
+    "title": "two statements share a vulnerability id; the last one is about another package",
+    "spec_refs": ["OpenVEX v0.2.0 §Statement", "CycloneDX 1.6 vulnerabilities[] (analysis applies to the object's own affects)", "CSAF 2.0 §3.2.3.9"],
+    "related_issues": ["https://github.com/aquasecurity/trivy/issues/11396"],
+    "components": ["pkg:npm/lodash@4.17.20", "pkg:npm/lodash@4.17.19"],
+    "statements": [
+      {"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_present", "products": ["pkg:npm/lodash@4.17.20"]},
+      {"vuln": "CVE-2021-23337", "status": "affected", "products": ["pkg:npm/lodash@4.17.19"]}
+    ],
+    "expect": [
+      {"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress", "why": "the earlier statement must not be dropped"},
+      {"component": "pkg:npm/lodash@4.17.19", "vuln": "CVE-2021-23337", "verdict": "keep"}
+    ]
+  },
+  {
+    "id": "same-id-different-packages-not-affected-last", "category": "multiple-statements",
+    "title": "same as the previous case with the statement order swapped",
+    "spec_refs": ["OpenVEX v0.2.0 §Statement", "CycloneDX 1.6 vulnerabilities[]", "CSAF 2.0 §3.2.3.9"],
+    "related_issues": ["https://github.com/aquasecurity/trivy/issues/11396"],
+    "components": ["pkg:npm/lodash@4.17.20", "pkg:npm/lodash@4.17.19"],
+    "statements": [
+      {"vuln": "CVE-2021-23337", "status": "affected", "products": ["pkg:npm/lodash@4.17.19"]},
+      {"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_present", "products": ["pkg:npm/lodash@4.17.20"]}
+    ],
+    "expect": [
+      {"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress"},
+      {"component": "pkg:npm/lodash@4.17.19", "vuln": "CVE-2021-23337", "verdict": "keep"}
+    ]
+  },
+  {
+    "id": "same-id-two-packages-both-not-affected", "category": "multiple-statements",
+    "title": "two not_affected statements for one id and two packages; both must apply",
+    "spec_refs": ["OpenVEX v0.2.0 §Statement", "CycloneDX 1.6 vulnerabilities[]", "CSAF 2.0 §3.2.3.9"],
+    "related_issues": ["https://github.com/aquasecurity/trivy/issues/11396"],
+    "components": ["pkg:npm/lodash@4.17.20", "pkg:npm/lodash@4.17.19"],
+    "statements": [
+      {"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_present", "products": ["pkg:npm/lodash@4.17.20"]},
+      {"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/lodash@4.17.19"]}
+    ],
+    "expect": [
+      {"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress"},
+      {"component": "pkg:npm/lodash@4.17.19", "vuln": "CVE-2021-23337", "verdict": "suppress"}
+    ]
+  },
+  {
+    "id": "openvex-product-identifiers-only", "category": "openvex",
+    "title": "OpenVEX product identified only through identifiers.purl (no @id)",
+    "spec_refs": ["OpenVEX v0.2.0 §Component Fields (identifiers)", "OpenVEX v0.2.0 §Product Data Structure (all mechanisms optional, one required)"],
+    "formats": ["openvex"],
+    "render": {"openvex": {"product_id_style": "identifiers"}},
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress"}]
+  },
+  {
+    "id": "openvex-subcomponent-identifiers-only", "category": "openvex",
+    "title": "OpenVEX root product and subcomponent identified only through identifiers.purl",
+    "spec_refs": ["OpenVEX v0.2.0 §Component Fields (identifiers)", "OpenVEX v0.2.0 §Definitions/Subcomponent"],
+    "formats": ["openvex"],
+    "render": {"openvex": {"product_id_style": "identifiers"}},
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["@root"], "subcomponents": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress"}]
+  }
+]}

@@ -1,0 +1,29 @@
+{
+  "id": "openvex-name-is-ghsa-alias-cve",
+  "title": "OpenVEX vulnerability.name is the GHSA id, the CVE is listed in aliases",
+  "category": "vulnerability-id",
+  "spec_refs": [
+    "OpenVEX v0.2.0 §Vulnerability Struct Fields (aliases: other names under which the vulnerability may be known)"
+  ],
+  "related_issues": [],
+  "notes": "",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "openvex": "vex.openvex.json"
+  },
+  "expectations": {
+    "openvex": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "should",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ]
+  }
+}

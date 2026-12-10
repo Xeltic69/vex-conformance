@@ -1,0 +1,44 @@
+{
+  "id": "purl-versionless-product",
+  "title": "a versionless purl in the VEX covers every version",
+  "category": "purl-matching",
+  "spec_refs": [
+    "openvex/spec#27 purl matching consensus",
+    "Trivy docs §PURL matching (matching without version)"
+  ],
+  "related_issues": [],
+  "notes": "CycloneDX BOM-Links point at one SBOM element, so a versionless match is not expressible there.",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "openvex": "vex.openvex.json",
+    "csaf": "vex.csaf.json"
+  },
+  "expectations": {
+    "openvex": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "should",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ],
+    "csaf": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "should",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ]
+  }
+}

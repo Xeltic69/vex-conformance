@@ -1,0 +1,44 @@
+{
+  "id": "precedence-latest-timestamp-affected",
+  "title": "newer affected supersedes older not_affected",
+  "category": "precedence",
+  "spec_refs": [
+    "OpenVEX v0.2.0 §Data Inheritance",
+    "CycloneDX 1.6 vulnerabilities[].analysis.lastUpdated"
+  ],
+  "related_issues": [],
+  "notes": "",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "openvex": "vex.openvex.json",
+    "cyclonedx": "vex.cdx.json"
+  },
+  "expectations": {
+    "openvex": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "keep",
+        "strength": "should",
+        "why": "a stale not_affected must not hide a newer affected",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ],
+    "cyclonedx": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "keep",
+        "strength": "should",
+        "why": "a stale not_affected must not hide a newer affected",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ]
+  }
+}

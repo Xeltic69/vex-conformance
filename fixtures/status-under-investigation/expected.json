@@ -1,0 +1,59 @@
+{
+  "id": "status-under-investigation",
+  "title": "under_investigation keeps the finding",
+  "category": "status",
+  "spec_refs": [
+    "OpenVEX v0.2.0 §Status Labels",
+    "CycloneDX 1.6 impactAnalysisState in_triage",
+    "CSAF 2.0 §3.2.3.9 under_investigation"
+  ],
+  "related_issues": [],
+  "notes": "",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "openvex": "vex.openvex.json",
+    "cyclonedx": "vex.cdx.json",
+    "csaf": "vex.csaf.json"
+  },
+  "expectations": {
+    "openvex": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "keep",
+        "strength": "must",
+        "why": "it is not yet known whether the product is affected",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ],
+    "cyclonedx": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "keep",
+        "strength": "must",
+        "why": "it is not yet known whether the product is affected",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ],
+    "csaf": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "keep",
+        "strength": "must",
+        "why": "it is not yet known whether the product is affected",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "product-other-with-subcomponent",
+  "title": "statement about the package inside a different product does not apply",
+  "category": "product-scope",
+  "spec_refs": [
+    "OpenVEX v0.2.0 §Definitions/Subcomponent",
+    "CSAF 2.0 §3.2.2.4 Relationships"
+  ],
+  "related_issues": [],
+  "notes": "CycloneDX affects[] has no product/component nesting, so this case is not expressible there.",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "openvex": "vex.openvex.json",
+    "csaf": "vex.csaf.json"
+  },
+  "expectations": {
+    "openvex": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "keep",
+        "strength": "must",
+        "why": "the scanned product is acme-web, not other-app",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ],
+    "csaf": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "keep",
+        "strength": "must",
+        "why": "the scanned product is acme-web, not other-app",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ]
+  }
+}

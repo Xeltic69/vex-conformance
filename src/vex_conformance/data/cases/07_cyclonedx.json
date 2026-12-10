@@ -1,0 +1,42 @@
+{"cases": [
+  {
+    "id": "cdx-bomlink-wrong-serial", "category": "cyclonedx",
+    "title": "BOM-Link names a different BOM serial number",
+    "spec_refs": ["CycloneDX 1.6 bomLinkElementType (urn:cdx:serialNumber/version#bom-ref)", "CycloneDX BOM-Link capability"],
+    "formats": ["cyclonedx"],
+    "render": {"cyclonedx": {"bom_link": "wrong_serial"}},
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "keep", "strength": "should", "why": "the VEX is about another BOM"}]
+  },
+  {
+    "id": "cdx-bomlink-wrong-version", "category": "cyclonedx",
+    "title": "BOM-Link names version 2 of the BOM; the scanned SBOM is version 1",
+    "spec_refs": ["CycloneDX 1.6 bomLinkElementType", "CycloneDX BOM-Link capability"],
+    "formats": ["cyclonedx"],
+    "render": {"cyclonedx": {"bom_link": "wrong_version"}},
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "keep", "strength": "should"}]
+  },
+  {
+    "id": "cdx-state-false-positive", "category": "cyclonedx",
+    "title": "analysis.state false_positive",
+    "spec_refs": ["CycloneDX 1.6 impactAnalysisState false_positive (falsely identified or associated)"],
+    "formats": ["cyclonedx"],
+    "render": {"cyclonedx": {"state": "false_positive"}},
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "impact_statement": "The match is a false positive.", "products": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress", "strength": "should"}]
+  },
+  {
+    "id": "cdx-state-resolved-with-pedigree", "category": "cyclonedx",
+    "title": "analysis.state resolved_with_pedigree",
+    "spec_refs": ["CycloneDX 1.6 impactAnalysisState resolved_with_pedigree (remediated, evidence in pedigree)"],
+    "formats": ["cyclonedx"],
+    "render": {"cyclonedx": {"state": "resolved_with_pedigree"}},
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "fixed", "products": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress", "strength": "should"}]
+  }
+]}

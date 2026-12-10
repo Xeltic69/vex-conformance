@@ -1,0 +1,59 @@
+{
+  "id": "purl-npm-scoped-encoded",
+  "title": "scoped npm package with the canonical %40 namespace encoding",
+  "category": "purl-matching",
+  "spec_refs": [
+    "purl-spec PURL-TYPES npm (scope is the namespace, '@' percent-encoded)",
+    "OpenVEX v0.2.0 §Product Data Structure",
+    "CSAF 2.0 §3.1.3.3.4 PURL"
+  ],
+  "related_issues": [],
+  "notes": "",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "openvex": "vex.openvex.json",
+    "cyclonedx": "vex.cdx.json",
+    "csaf": "vex.csaf.json"
+  },
+  "expectations": {
+    "openvex": [
+      {
+        "component": "pkg:npm/%40babel/traverse@7.22.0",
+        "vulnerability": "CVE-2023-45133",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2023-45133",
+          "GHSA-67hx-6x53-jw92"
+        ]
+      }
+    ],
+    "cyclonedx": [
+      {
+        "component": "pkg:npm/%40babel/traverse@7.22.0",
+        "vulnerability": "CVE-2023-45133",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2023-45133",
+          "GHSA-67hx-6x53-jw92"
+        ]
+      }
+    ],
+    "csaf": [
+      {
+        "component": "pkg:npm/%40babel/traverse@7.22.0",
+        "vulnerability": "CVE-2023-45133",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2023-45133",
+          "GHSA-67hx-6x53-jw92"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "document": {
+    "category": "csaf_vex",
+    "csaf_version": "2.0",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "vex-conformance fixture: under_investigation keeps the finding",
+        "title": "Fixture summary"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "name": "Example Vendor (vex-conformance fixture)",
+      "namespace": "https://example.com"
+    },
+    "title": "under_investigation keeps the finding",
+    "tracking": {
+      "current_release_date": "2026-01-15T10:00:00Z",
+      "id": "VEXC-status-under-investigation",
+      "initial_release_date": "2026-01-15T10:00:00Z",
+      "revision_history": [
+        {
+          "date": "2026-01-15T10:00:00Z",
+          "number": "1",
+          "summary": "Initial version."
+        }
+      ],
+      "status": "final",
+      "version": "1"
+    }
+  },
+  "product_tree": {
+    "full_product_names": [
+      {
+        "name": "lodash 4.17.20",
+        "product_id": "CSAFPID-0001",
+        "product_identification_helper": {
+          "purl": "pkg:npm/lodash@4.17.20"
+        }
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2021-23337",
+      "ids": [
+        {
+          "system_name": "GitHub Advisory Database",
+          "text": "GHSA-35jh-r3h4-6jhm"
+        }
+      ],
+      "notes": [
+        {
+          "category": "description",
+          "text": "lodash command injection via template",
+          "title": "Summary"
+        }
+      ],
+      "product_status": {
+        "under_investigation": [
+          "CSAFPID-0001"
+        ]
+      }
+    }
+  ]
+}

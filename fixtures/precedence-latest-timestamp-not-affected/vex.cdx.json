@@ -1,0 +1,65 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:8c213e08-8a52-5b77-b396-6956a1482c75",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-01-15T10:00:00Z"
+  },
+  "vulnerabilities": [
+    {
+      "bom-ref": "vuln-1",
+      "id": "CVE-2021-23337",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-23337"
+      },
+      "references": [
+        {
+          "id": "GHSA-35jh-r3h4-6jhm",
+          "source": {
+            "name": "GitHub Advisories",
+            "url": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm"
+          }
+        }
+      ],
+      "analysis": {
+        "state": "in_triage",
+        "lastUpdated": "2026-01-02T08:00:00Z"
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:3433169b-6d35-5c2d-803e-7c9ee35a4f79/1#pkg:npm/lodash@4.17.20"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-2",
+      "id": "CVE-2021-23337",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-23337"
+      },
+      "references": [
+        {
+          "id": "GHSA-35jh-r3h4-6jhm",
+          "source": {
+            "name": "GitHub Advisories",
+            "url": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm"
+          }
+        }
+      ],
+      "analysis": {
+        "state": "not_affected",
+        "justification": "code_not_present",
+        "detail": "vulnerable code not present",
+        "lastUpdated": "2026-02-02T08:00:00Z"
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:3433169b-6d35-5c2d-803e-7c9ee35a4f79/1#pkg:npm/lodash@4.17.20"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "cdx-state-false-positive",
+  "title": "analysis.state false_positive",
+  "category": "cyclonedx",
+  "spec_refs": [
+    "CycloneDX 1.6 impactAnalysisState false_positive (falsely identified or associated)"
+  ],
+  "related_issues": [],
+  "notes": "",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "cyclonedx": "vex.cdx.json"
+  },
+  "expectations": {
+    "cyclonedx": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "should",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ]
+  }
+}

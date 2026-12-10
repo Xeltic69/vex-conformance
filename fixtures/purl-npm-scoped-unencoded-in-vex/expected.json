@@ -1,0 +1,44 @@
+{
+  "id": "purl-npm-scoped-unencoded-in-vex",
+  "title": "VEX writes the npm scope with a literal '@'; the SBOM uses %40",
+  "category": "purl-matching",
+  "spec_refs": [
+    "purl-spec (percent-encoding of namespace segments)",
+    "purl-spec PURL-TYPES npm"
+  ],
+  "related_issues": [],
+  "notes": "Both strings decode to the same namespace '@babel'. Lenient decoding is expected but not mandated, hence 'should'.",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "openvex": "vex.openvex.json",
+    "csaf": "vex.csaf.json"
+  },
+  "expectations": {
+    "openvex": [
+      {
+        "component": "pkg:npm/%40babel/traverse@7.22.0",
+        "vulnerability": "CVE-2023-45133",
+        "verdict": "suppress",
+        "strength": "should",
+        "why": "",
+        "ids": [
+          "CVE-2023-45133",
+          "GHSA-67hx-6x53-jw92"
+        ]
+      }
+    ],
+    "csaf": [
+      {
+        "component": "pkg:npm/%40babel/traverse@7.22.0",
+        "vulnerability": "CVE-2023-45133",
+        "verdict": "suppress",
+        "strength": "should",
+        "why": "",
+        "ids": [
+          "CVE-2023-45133",
+          "GHSA-67hx-6x53-jw92"
+        ]
+      }
+    ]
+  }
+}

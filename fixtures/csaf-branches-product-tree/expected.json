@@ -1,0 +1,31 @@
+{
+  "id": "csaf-branches-product-tree",
+  "title": "products declared in product_tree.branches (vendor / product_name / product_version)",
+  "category": "csaf",
+  "spec_refs": [
+    "CSAF 2.0 §3.1.2 Branches Type",
+    "CSAF 2.0 §3.2.2.1 Branches",
+    "CSAF 2.0 §3.1.3.3.4 PURL"
+  ],
+  "related_issues": [],
+  "notes": "",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "csaf": "vex.csaf.json"
+  },
+  "expectations": {
+    "csaf": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ]
+  }
+}

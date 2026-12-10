@@ -1,0 +1,59 @@
+{
+  "id": "product-root-only",
+  "title": "product-level statement on the SBOM root without subcomponents",
+  "category": "product-scope",
+  "spec_refs": [
+    "OpenVEX v0.2.0 §Product (anything an SBOM describes)",
+    "CSAF 2.0 §3.2.3.9",
+    "CycloneDX 1.6 affects[].ref to metadata.component"
+  ],
+  "related_issues": [],
+  "notes": "The product as a whole is declared not affected, so findings for that vulnerability in any of its components are covered. Neither spec says so in one sentence; the expectation is 'should'.",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "openvex": "vex.openvex.json",
+    "cyclonedx": "vex.cdx.json",
+    "csaf": "vex.csaf.json"
+  },
+  "expectations": {
+    "openvex": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "should",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ],
+    "cyclonedx": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "should",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ],
+    "csaf": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "should",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ]
+  }
+}

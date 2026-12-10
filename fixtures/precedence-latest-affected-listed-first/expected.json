@@ -1,0 +1,30 @@
+{
+  "id": "precedence-latest-affected-listed-first",
+  "title": "newer affected statement listed before the older not_affected",
+  "category": "precedence",
+  "spec_refs": [
+    "OpenVEX v0.2.0 §Data Inheritance",
+    "OpenVEX v0.2.0 §Inheritance Flow/Timestamps"
+  ],
+  "related_issues": [],
+  "notes": "",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "openvex": "vex.openvex.json"
+  },
+  "expectations": {
+    "openvex": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "keep",
+        "strength": "should",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ]
+  }
+}

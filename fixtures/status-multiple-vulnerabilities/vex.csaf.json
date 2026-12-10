@@ -1,0 +1,103 @@
+{
+  "document": {
+    "category": "csaf_vex",
+    "csaf_version": "2.0",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "vex-conformance fixture: one document with statements for two packages and two vulnerabilities",
+        "title": "Fixture summary"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "name": "Example Vendor (vex-conformance fixture)",
+      "namespace": "https://example.com"
+    },
+    "title": "one document with statements for two packages and two vulnerabilities",
+    "tracking": {
+      "current_release_date": "2026-01-15T10:00:00Z",
+      "id": "VEXC-status-multiple-vulnerabilities",
+      "initial_release_date": "2026-01-15T10:00:00Z",
+      "revision_history": [
+        {
+          "date": "2026-01-15T10:00:00Z",
+          "number": "1",
+          "summary": "Initial version."
+        }
+      ],
+      "status": "final",
+      "version": "1"
+    }
+  },
+  "product_tree": {
+    "full_product_names": [
+      {
+        "name": "lodash 4.17.20",
+        "product_id": "CSAFPID-0001",
+        "product_identification_helper": {
+          "purl": "pkg:npm/lodash@4.17.20"
+        }
+      },
+      {
+        "name": "minimist 1.2.5",
+        "product_id": "CSAFPID-0002",
+        "product_identification_helper": {
+          "purl": "pkg:npm/minimist@1.2.5"
+        }
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2021-23337",
+      "ids": [
+        {
+          "system_name": "GitHub Advisory Database",
+          "text": "GHSA-35jh-r3h4-6jhm"
+        }
+      ],
+      "notes": [
+        {
+          "category": "description",
+          "text": "lodash command injection via template",
+          "title": "Summary"
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-0001"
+        ]
+      },
+      "flags": [
+        {
+          "label": "vulnerable_code_not_present",
+          "product_ids": [
+            "CSAFPID-0001"
+          ]
+        }
+      ]
+    },
+    {
+      "cve": "CVE-2021-44906",
+      "ids": [
+        {
+          "system_name": "GitHub Advisory Database",
+          "text": "GHSA-xvch-5gv4-984h"
+        }
+      ],
+      "notes": [
+        {
+          "category": "description",
+          "text": "minimist prototype pollution",
+          "title": "Summary"
+        }
+      ],
+      "product_status": {
+        "fixed": [
+          "CSAFPID-0002"
+        ]
+      }
+    }
+  ]
+}

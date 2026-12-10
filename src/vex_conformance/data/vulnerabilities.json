@@ -1,0 +1,8 @@
+{
+  "_comment": "Real advisories used by the fixtures. Aliases and fixed versions were checked against https://api.osv.dev on 2026-12-10.",
+  "CVE-2021-23337": {"aliases": ["GHSA-35jh-r3h4-6jhm"], "package": "pkg:npm/lodash", "fixed": "4.17.21", "summary": "lodash command injection via template"},
+  "CVE-2020-28500": {"aliases": ["GHSA-29mw-wpgm-hmr9"], "package": "pkg:npm/lodash", "fixed": "4.17.21", "summary": "lodash ReDoS in toNumber, trim and trimEnd"},
+  "CVE-2021-44906": {"aliases": ["GHSA-xvch-5gv4-984h"], "package": "pkg:npm/minimist", "fixed": "1.2.6", "summary": "minimist prototype pollution"},
+  "CVE-2021-3807": {"aliases": ["GHSA-93q8-gq69-wqmw"], "package": "pkg:npm/ansi-regex", "fixed": "5.0.1", "summary": "ansi-regex ReDoS"},
+  "CVE-2023-45133": {"aliases": ["GHSA-67hx-6x53-jw92"], "package": "pkg:npm/%40babel/traverse", "fixed": "7.23.2", "summary": "@babel/traverse arbitrary code execution when compiling crafted code"}
+}

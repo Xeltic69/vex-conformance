@@ -1,0 +1,30 @@
+{
+  "id": "cdx-bomlink-wrong-version",
+  "title": "BOM-Link names version 2 of the BOM; the scanned SBOM is version 1",
+  "category": "cyclonedx",
+  "spec_refs": [
+    "CycloneDX 1.6 bomLinkElementType",
+    "CycloneDX BOM-Link capability"
+  ],
+  "related_issues": [],
+  "notes": "",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "cyclonedx": "vex.cdx.json"
+  },
+  "expectations": {
+    "cyclonedx": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "keep",
+        "strength": "should",
+        "why": "",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ]
+  }
+}

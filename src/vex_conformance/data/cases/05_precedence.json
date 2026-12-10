@@ -1,0 +1,78 @@
+{"cases": [
+  {
+    "id": "precedence-spec-example-inherited-timestamp", "category": "precedence",
+    "title": "OpenVEX spec example: older under_investigation, newer fixed inheriting the document timestamp",
+    "spec_refs": ["OpenVEX v0.2.0 §Updating Statements with Inherited Data", "OpenVEX v0.2.0 §Inheritance Flow/Timestamps"],
+    "formats": ["openvex"],
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [
+      {"vuln": "CVE-2021-23337", "status": "under_investigation", "timestamp": "2026-01-02T08:00:00Z", "products": ["pkg:npm/lodash@4.17.20"]},
+      {"vuln": "CVE-2021-23337", "status": "fixed", "products": ["pkg:npm/lodash@4.17.20"]}
+    ],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress", "why": "the second statement is newer (document timestamp 2026-01-15)"}]
+  },
+  {
+    "id": "precedence-latest-timestamp-not-affected", "category": "precedence",
+    "title": "newer not_affected supersedes older under_investigation for the same package",
+    "spec_refs": ["OpenVEX v0.2.0 §Data Inheritance (timestamp relates statements about the same subject)", "CycloneDX 1.6 vulnerabilities[].analysis.lastUpdated"],
+    "formats": ["openvex", "cyclonedx"],
+    "notes": "CSAF cannot list one product under two statuses for one vulnerability (CSAF 2.0 §6.1.6), so this is not expressible there.",
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [
+      {"vuln": "CVE-2021-23337", "status": "under_investigation", "timestamp": "2026-01-02T08:00:00Z", "products": ["pkg:npm/lodash@4.17.20"]},
+      {"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_present", "timestamp": "2026-02-02T08:00:00Z", "products": ["pkg:npm/lodash@4.17.20"]}
+    ],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress", "strength": "should"}]
+  },
+  {
+    "id": "precedence-latest-timestamp-listed-first", "category": "precedence",
+    "title": "the newest statement comes first in document order",
+    "spec_refs": ["OpenVEX v0.2.0 §Data Inheritance", "OpenVEX v0.2.0 §Inheritance Flow/Timestamps"],
+    "formats": ["openvex"],
+    "render": {"openvex": {"statement_order": "reverse"}},
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [
+      {"vuln": "CVE-2021-23337", "status": "under_investigation", "timestamp": "2026-01-02T08:00:00Z", "products": ["pkg:npm/lodash@4.17.20"]},
+      {"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_present", "timestamp": "2026-02-02T08:00:00Z", "products": ["pkg:npm/lodash@4.17.20"]}
+    ],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress", "strength": "should", "why": "timestamps, not document order, decide"}]
+  },
+  {
+    "id": "precedence-latest-timestamp-affected", "category": "precedence",
+    "title": "newer affected supersedes older not_affected",
+    "spec_refs": ["OpenVEX v0.2.0 §Data Inheritance", "CycloneDX 1.6 vulnerabilities[].analysis.lastUpdated"],
+    "formats": ["openvex", "cyclonedx"],
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [
+      {"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "timestamp": "2026-01-02T08:00:00Z", "products": ["pkg:npm/lodash@4.17.20"]},
+      {"vuln": "CVE-2021-23337", "status": "affected", "timestamp": "2026-02-02T08:00:00Z", "products": ["pkg:npm/lodash@4.17.20"]}
+    ],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "keep", "strength": "should", "why": "a stale not_affected must not hide a newer affected"}]
+  },
+  {
+    "id": "precedence-latest-affected-listed-first", "category": "precedence",
+    "title": "newer affected statement listed before the older not_affected",
+    "spec_refs": ["OpenVEX v0.2.0 §Data Inheritance", "OpenVEX v0.2.0 §Inheritance Flow/Timestamps"],
+    "formats": ["openvex"],
+    "render": {"openvex": {"statement_order": "reverse"}},
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [
+      {"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "timestamp": "2026-01-02T08:00:00Z", "products": ["pkg:npm/lodash@4.17.20"]},
+      {"vuln": "CVE-2021-23337", "status": "affected", "timestamp": "2026-02-02T08:00:00Z", "products": ["pkg:npm/lodash@4.17.20"]}
+    ],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "keep", "strength": "should"}]
+  },
+  {
+    "id": "precedence-component-beats-product-level", "category": "precedence",
+    "title": "component-level affected beats product-level not_affected",
+    "spec_refs": ["OpenVEX v0.2.0 §Definitions/Subcomponent", "OpenVEX v0.2.0 §Inheritance Flow (more specific elements override more general ones)"],
+    "formats": ["openvex", "csaf"],
+    "notes": "Assumption: the more specific statement wins, mirroring the spec's inheritance rule.",
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [
+      {"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "inline_mitigations_already_exist", "products": ["@root"]},
+      {"vuln": "CVE-2021-23337", "status": "affected", "products": ["@root"], "subcomponents": ["pkg:npm/lodash@4.17.20"]}
+    ],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "keep", "strength": "should"}]
+  }
+]}

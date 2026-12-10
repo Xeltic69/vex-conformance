@@ -1,0 +1,38 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:954d581e-ee6e-57e2-bcdc-e3c2a2a3585d",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-01-15T10:00:00Z",
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:npm/acme-web@1.0.0",
+      "name": "acme-web",
+      "version": "1.0.0",
+      "purl": "pkg:npm/acme-web@1.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40babel/traverse@7.22.0",
+      "group": "@babel",
+      "name": "traverse",
+      "version": "7.22.0",
+      "purl": "pkg:npm/%40babel/traverse@7.22.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:npm/acme-web@1.0.0",
+      "dependsOn": [
+        "pkg:npm/%40babel/traverse@7.22.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40babel/traverse@7.22.0",
+      "dependsOn": []
+    }
+  ]
+}

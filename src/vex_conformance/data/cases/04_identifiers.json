@@ -1,0 +1,21 @@
+{"cases": [
+  {
+    "id": "vuln-cve-without-aliases", "category": "vulnerability-id",
+    "title": "statement names only the CVE; the scanner may key its finding on the GHSA",
+    "spec_refs": ["OpenVEX v0.2.0 §Vulnerability Struct Fields", "CycloneDX 1.6 vulnerabilities[].id", "CSAF 2.0 §3.2.3.2 CVE"],
+    "notes": "A consumer whose database keys npm findings on GHSA ids must still map the CVE alias it knows.",
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/lodash@4.17.20"], "aliases": false}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress", "strength": "should"}]
+  },
+  {
+    "id": "openvex-name-is-ghsa-alias-cve", "category": "vulnerability-id",
+    "title": "OpenVEX vulnerability.name is the GHSA id, the CVE is listed in aliases",
+    "spec_refs": ["OpenVEX v0.2.0 §Vulnerability Struct Fields (aliases: other names under which the vulnerability may be known)"],
+    "formats": ["openvex"],
+    "render": {"openvex": {"vuln_name": "alias"}},
+    "components": ["pkg:npm/lodash@4.17.20"],
+    "statements": [{"vuln": "CVE-2021-23337", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "products": ["pkg:npm/lodash@4.17.20"]}],
+    "expect": [{"component": "pkg:npm/lodash@4.17.20", "vuln": "CVE-2021-23337", "verdict": "suppress", "strength": "should"}]
+  }
+]}

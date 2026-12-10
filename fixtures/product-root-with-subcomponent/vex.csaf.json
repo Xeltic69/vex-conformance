@@ -1,0 +1,93 @@
+{
+  "document": {
+    "category": "csaf_vex",
+    "csaf_version": "2.0",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "vex-conformance fixture: product = SBOM root, subcomponent = the vulnerable package",
+        "title": "Fixture summary"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "name": "Example Vendor (vex-conformance fixture)",
+      "namespace": "https://example.com"
+    },
+    "title": "product = SBOM root, subcomponent = the vulnerable package",
+    "tracking": {
+      "current_release_date": "2026-01-15T10:00:00Z",
+      "id": "VEXC-product-root-with-subcomponent",
+      "initial_release_date": "2026-01-15T10:00:00Z",
+      "revision_history": [
+        {
+          "date": "2026-01-15T10:00:00Z",
+          "number": "1",
+          "summary": "Initial version."
+        }
+      ],
+      "status": "final",
+      "version": "1"
+    }
+  },
+  "product_tree": {
+    "full_product_names": [
+      {
+        "name": "lodash 4.17.20",
+        "product_id": "CSAFPID-0001",
+        "product_identification_helper": {
+          "purl": "pkg:npm/lodash@4.17.20"
+        }
+      },
+      {
+        "name": "acme-web 1.0.0",
+        "product_id": "CSAFPID-0002",
+        "product_identification_helper": {
+          "purl": "pkg:npm/acme-web@1.0.0"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "lodash 4.17.20 as a component of acme-web 1.0.0",
+          "product_id": "CSAFPID-0003"
+        },
+        "product_reference": "CSAFPID-0001",
+        "relates_to_product_reference": "CSAFPID-0002"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2021-23337",
+      "ids": [
+        {
+          "system_name": "GitHub Advisory Database",
+          "text": "GHSA-35jh-r3h4-6jhm"
+        }
+      ],
+      "notes": [
+        {
+          "category": "description",
+          "text": "lodash command injection via template",
+          "title": "Summary"
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-0003"
+        ]
+      },
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-0003"
+          ]
+        }
+      ]
+    }
+  ]
+}

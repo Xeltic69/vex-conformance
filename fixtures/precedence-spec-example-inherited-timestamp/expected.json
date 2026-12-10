@@ -1,0 +1,30 @@
+{
+  "id": "precedence-spec-example-inherited-timestamp",
+  "title": "OpenVEX spec example: older under_investigation, newer fixed inheriting the document timestamp",
+  "category": "precedence",
+  "spec_refs": [
+    "OpenVEX v0.2.0 §Updating Statements with Inherited Data",
+    "OpenVEX v0.2.0 §Inheritance Flow/Timestamps"
+  ],
+  "related_issues": [],
+  "notes": "",
+  "sbom": "sbom.cdx.json",
+  "documents": {
+    "openvex": "vex.openvex.json"
+  },
+  "expectations": {
+    "openvex": [
+      {
+        "component": "pkg:npm/lodash@4.17.20",
+        "vulnerability": "CVE-2021-23337",
+        "verdict": "suppress",
+        "strength": "must",
+        "why": "the second statement is newer (document timestamp 2026-01-15)",
+        "ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      }
+    ]
+  }
+}
