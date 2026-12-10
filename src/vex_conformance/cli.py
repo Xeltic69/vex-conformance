@@ -113,6 +113,8 @@ def cmd_run(args: argparse.Namespace) -> int:
     finally:
         if tmp is not None:
             tmp.cleanup()
+    if args.label:
+        result["tool"] = args.label
     _write(args.out, json.dumps(result, indent=2) + "\n")
     s = matrix.summarise(result)
     for row in s:
@@ -175,6 +177,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--case", action="append", help="only cases whose id contains this text")
     r.add_argument("--format", action="append", choices=["openvex", "cyclonedx", "csaf"])
     r.add_argument("--out", help="write the result JSON here (default: stdout)")
+    r.add_argument("--label", help="tool name to record in the results (e.g. grype-by-cve)")
     r.add_argument("--fail-on-fail", action="store_true", help="exit 1 if any expectation fails")
     r.add_argument("-v", "--verbose", action="store_true", help="print progress to stderr")
     r.set_defaults(func=cmd_run)

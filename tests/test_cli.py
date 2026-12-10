@@ -70,12 +70,15 @@ def test_run_reference_and_matrix(tmp_path, capsys):
                 str(out),
                 "--case",
                 "csaf-",
+                "--label",
+                "ref2",
                 "--fail-on-fail",
             ]
         )
         == 0
     )
     data = json.loads(out.read_text(encoding="utf-8"))
+    assert data["tool"] == "ref2"
     assert data["results"] and all(r["format"] == "csaf" for r in data["results"])
     md = tmp_path / "m.md"
     assert main(["matrix", str(out), "--md", str(md), "--json", str(tmp_path / "m.json")]) == 0

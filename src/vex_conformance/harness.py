@@ -178,7 +178,7 @@ class Grype(Tool):
         return env
 
     def command(self, sbom: Path, vex: Path | None) -> list[str]:
-        cmd = [self.binary, f"sbom:{sbom}", "-o", "json", "-q", *self.extra_args]
+        cmd = [self.binary, f"sbom:{sbom}", "-o", "json", *self.extra_args]
         if vex is not None:
             cmd += ["--vex", str(vex)]
         return cmd

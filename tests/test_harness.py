@@ -113,7 +113,7 @@ def test_commands():
         "s.json",
     ]
     g = harness.Grype("grype")
-    assert g.command(Path("s.json"), None) == ["grype", "sbom:s.json", "-o", "json", "-q"]
+    assert g.command(Path("s.json"), None) == ["grype", "sbom:s.json", "-o", "json"]
     assert g.env()["GRYPE_CHECK_FOR_APP_UPDATE"] == "false"
     assert not harness.Trivy("definitely-not-installed-xyz").available()
 
