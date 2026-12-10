@@ -1,5 +1,11 @@
 # vex-conformance
 
+[![CI](https://github.com/Xeltic69/vex-conformance/actions/workflows/ci.yml/badge.svg)](https://github.com/Xeltic69/vex-conformance/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Xeltic69/vex-conformance?sort=semver)](https://github.com/Xeltic69/vex-conformance/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Language](https://img.shields.io/github/languages/top/Xeltic69/vex-conformance)
+[![Last commit](https://img.shields.io/github/last-commit/Xeltic69/vex-conformance)](https://github.com/Xeltic69/vex-conformance/commits/main)
+
 A conformance test suite for **VEX consumers**: scanners and platforms that read a VEX document
 and decide whether to hide a vulnerability finding. The corpus pairs CycloneDX SBOMs with
 OpenVEX, CycloneDX VEX and CSAF VEX documents and states the expected verdict (`suppress` or `keep`)
