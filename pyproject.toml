@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vex-conformance"
+version = "0.1.0"
+description = "Conformance test suite for VEX consumers: OpenVEX, CycloneDX VEX and CSAF VEX fixtures with expected verdicts, a reference consumer and a Trivy/Grype harness"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Xeltic69 and contributors" }]
+keywords = ["VEX", "OpenVEX", "CSAF", "CycloneDX", "SBOM", "vulnerability", "conformance", "test-vectors", "trivy", "grype"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+vex-conformance = "vex_conformance.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Xeltic69/vex-conformance"
+Issues = "https://github.com/Xeltic69/vex-conformance/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vex_conformance"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "RUF"]
+ignore = ["S101", "UP007"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
