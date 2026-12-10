@@ -70,6 +70,53 @@ def render_sbom(case: Case) -> dict[str, Any]:
     }
 
 
+def render_spdx_sbom(case: Case) -> dict[str, Any]:
+    """SPDX 2.3 variant: Sections 6 (packages), 7 (relationships), Annex F (purl)."""
+    packages = []
+    for index, value in enumerate([case.root, *case.components]):
+        parsed = purl.parse(value)
+        packages.append(
+            {
+                "SPDXID": f"SPDXRef-Package-{index}",
+                "name": f"{parsed.namespace}/{parsed.name}" if parsed.namespace else parsed.name,
+                "versionInfo": parsed.version,
+                "downloadLocation": "NOASSERTION",
+                "filesAnalyzed": False,
+                "externalRefs": [
+                    {
+                        "referenceCategory": "PACKAGE-MANAGER",
+                        "referenceType": "purl",
+                        "referenceLocator": value,
+                    }
+                ],
+            }
+        )
+    return {
+        "spdxVersion": "SPDX-2.3",
+        "dataLicense": "CC0-1.0",
+        "SPDXID": "SPDXRef-DOCUMENT",
+        "name": case.id,
+        "documentNamespace": f"https://example.com/vex-conformance/{case.id}/{case_uuid(case, 'spdx')}",
+        "creationInfo": {"creators": ["Tool: vex-conformance"], "created": DEFAULT_TIMESTAMP},
+        "packages": packages,
+        "relationships": [
+            {
+                "spdxElementId": "SPDXRef-DOCUMENT",
+                "relationshipType": "DESCRIBES",
+                "relatedSpdxElement": packages[0]["SPDXID"],
+            },
+            *(
+                {
+                    "spdxElementId": packages[0]["SPDXID"],
+                    "relationshipType": "DEPENDS_ON",
+                    "relatedSpdxElement": package["SPDXID"],
+                }
+                for package in packages[1:]
+            ),
+        ],
+    }
+
+
 def _vuln_meta(cve: str) -> dict[str, Any]:
     return load_vulnerabilities()[cve]
 
